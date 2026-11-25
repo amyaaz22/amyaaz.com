@@ -65,6 +65,7 @@ export default function RootLayout({ children }) {
         <Script src="/assets/js/site.js" strategy="afterInteractive" />
         <Script src="/assets/js/penalty.js" strategy="afterInteractive" />
         <Script src="/assets/js/codex.js" strategy="afterInteractive" />
+        <Script src="/assets/js/resett.js" strategy="afterInteractive" />
       </body>
     </html>
   );

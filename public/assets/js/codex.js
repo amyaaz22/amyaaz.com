@@ -39,6 +39,7 @@
       if (kind === 'splash') { var n = c.createBufferSource(); n.buffer = noiseBuf(c, .5); var lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900; var g2 = c.createGain(); g2.gain.setValueAtTime(.3, t); g2.gain.exponentialRampToValueAtTime(.001, t + .5); n.connect(lp); lp.connect(g2); g2.connect(c.destination); n.start(t); }
     }
   }
+  window.__cdxSfx = sfx;
   function sndButton() {
     var b = $('#snd-toggle'); if (!b) return;
     try { S.snd = localStorage.getItem('cdx-snd') === '1'; } catch (e) { }
@@ -121,8 +122,20 @@
     er.addEventListener('pointerenter', function () { peek(1); }); er.addEventListener('pointerleave', function () { peek(0); });
     elf.addEventListener('pointerenter', function () { peek(-1); }); elf.addEventListener('pointerleave', function () { peek(0); });
     fx = el('fx'); fx.id = 'fx'; book.appendChild(fx);
-    buildNotes();
+    buildNotes(); buildPager();
     S.leaves.forEach(apply);
+  }
+  var pager = null, PLAB = ['Cover', 'Draw', 'Services', 'Process', 'Map', 'About', 'FAQ', 'Articles', 'Contact'];
+  function buildPager() {
+    if (pager && pager.parentNode) pager.parentNode.removeChild(pager);
+    pager = el('pager'); pager.innerHTML = '<button type="button" data-d="-1" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6l-6 6 6 6"/></svg></button><span class="pl" aria-live="polite"></span><button type="button" data-d="1" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></button><span class="phint">or drag, or use the arrow keys</span>';
+    $$('button', pager).forEach(function (b) { b.addEventListener('click', function () { go(S.pos + +b.getAttribute('data-d')); }); });
+    stage.appendChild(pager);
+  }
+  function pagerUpdate() {
+    if (!pager) return; var pl = $('.pl', pager), b = $$('button', pager);
+    var ti = tabIndexForPos(S.pos); pl.textContent = S.pos < 0 ? 'Closed' : TABS[ti][1] + '  ' + (ti + 1) + ' / ' + TABS.length;
+    b[0].disabled = S.pos < 0; b[1].disabled = S.pos >= S.max;
   }
   function buildNotes() {
     if (notesEl && notesEl.parentNode) notesEl.parentNode.removeChild(notesEl);
@@ -183,7 +196,7 @@
     ch.forEach(function (c, i) { var l = c[0]; l.flipped = c[1]; l.peeking = false; turn(l, c[1] ? -180 : 0, dur, i * gap); total = (i * gap + dur); });
     stage.classList.toggle('closed', pos < 0); stage.classList.toggle('single', S.single);
     var edr = $('.edge-r', book), edl = $('.edge-l', book); if (edr) edr.classList.toggle('on', pos >= 0 && pos < S.max); if (edl) edl.classList.toggle('on', pos >= 0);
-    stacks();
+    stacks(); pagerUpdate();
     var ti = tabIndexForPos(pos); $$('.note', stage).forEach(function (b, i) { b.classList.toggle('on', pos >= 0); b.setAttribute('aria-current', pos >= 0 && i === ti ? 'true' : 'false'); });
     var logo = $('#logo-btn'); if (logo) logo.classList.toggle('away', false);
     if (pos >= 0 && !instant) { try { history.replaceState(null, '', '#' + TABS[ti][0]); } catch (e) { } }
@@ -460,6 +473,7 @@
   /* ------------------------------------------------------------------ input */
   function input() {
     addEventListener('keydown', function (e) {
+      if (html.classList.contains('rs-open')) return;
       if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || ''))) return;
       if (e.key === 'ArrowRight' || e.key === 'PageDown') { go(S.pos + 1); } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { go(S.pos - 1); }
     });
