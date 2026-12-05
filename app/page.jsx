@@ -1,4 +1,5 @@
-import { homeHtml, person, website, ORIGIN } from '../lib/content';
+import { person, website, ORIGIN } from '../lib/content';
+import Fold from '../components/Fold';
 
 const title = 'Amyaaz Aumeer | Digital Solutions Architect and Zoho Developer in Mauritius';
 const description =
@@ -65,8 +66,9 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonld) }} />
-      {/* Home body comes from content/home.html, same as the HTML build. */}
-      <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: homeHtml() }} />
+      <main id="main">
+        <Fold />
+      </main>
     </>
   );
 }

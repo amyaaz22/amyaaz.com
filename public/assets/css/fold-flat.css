@@ -1,0 +1,21 @@
+/* Flat reading mode: reduced motion, or no JavaScript. Every chapter is a normal block, every state is open. */
+html .fd .fd-spacer, html .fd .fd-fold, html .fd .fd-dim, html .fd .fd-rail, html .fd .fd-foot { display: none; }
+html .fd .fd-stage { position: static; overflow: visible; contain: none; background: var(--fd-bg); }
+html .fd .fd-chs { position: static; }
+html .fd .ch { position: relative; inset: auto; visibility: visible; min-height: 100svh; overflow: hidden; }
+html .fd .ct { position: relative; inset: auto; padding: calc(var(--fyt) + var(--pad)) calc(var(--fx) + var(--pad)) calc(var(--fyb) + 40px); min-height: 100svh; }
+html .fd .fd-bar { position: fixed; background: color-mix(in srgb, var(--fd-bg) 86%, transparent); }
+html .fd .sv-more { grid-template-rows: 1fr; }
+html .fd .sv-r .map { height: 60vh; }
+html .fd .pr-stage { min-height: 0; display: grid; gap: 28px; }
+html .fd .pr-step { position: relative; inset: auto; opacity: 1; transform: none; pointer-events: auto; }
+html .fd .pr-no { font-size: 90px; }
+html .fd .rc-r { min-height: 70vh; }
+html .fd .rc-r .rt { stroke-dashoffset: 0; }
+html .fd .rc-r .hub circle, html .fd .rc-r .hub text { opacity: 1; }
+html .fd .qa-r { display: grid; gap: 28px; }
+html .fd .qa-a { position: relative; inset: auto; opacity: 1; transform: none; pointer-events: auto; }
+html .fd .tf { height: auto; }
+html .fd .ab-photo { height: 70vh; }
+html .fd .wr-list { align-self: start; }
+html .fd .ch, html .fd .ch .ct { transform: none; } html .fd .wi { transform: none; } html .fd .ch .lb, html .fd .ch .bd, html .fd .ch .tl, html .fd .ch .btn { opacity: 1; }
