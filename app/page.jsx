@@ -1,5 +1,5 @@
 import { person, website, ORIGIN } from '../lib/content';
-import Pinball from '../components/Pinball';
+import World from '../components/World';
 
 const title = 'Amyaaz Aumeer | Digital Solutions Architect and Zoho Developer in Mauritius';
 const description =
@@ -67,7 +67,7 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonld) }} />
       <main id="main">
-        <Pinball />
+        <World />
       </main>
     </>
   );
