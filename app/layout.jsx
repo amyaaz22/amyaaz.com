@@ -43,7 +43,7 @@ export const viewport = {
 };
 
 // Runs before first paint so the saved theme applies without a flash (same as the HTML build).
-const homeScript = `try{if(location.pathname==='/'){var d=document.documentElement;d.classList.add('fold-home');var s=null;try{s=localStorage.getItem('theme')}catch(e){}if(s!=='light'&&s!=='dark')d.setAttribute('data-theme','dark')}}catch(e){}`;
+const homeScript = `try{if(location.pathname==='/'){var d=document.documentElement;d.classList.add('dive-home');var s=null;try{s=localStorage.getItem('theme')}catch(e){}if(s!=='light'&&s!=='dark')d.setAttribute('data-theme','dark')}}catch(e){}`;
 const themeScript = `(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.setAttribute('data-theme',t)})();`;
 
 export default function RootLayout({ children }) {
@@ -54,9 +54,7 @@ export default function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: homeScript }} />
         <link rel="stylesheet" href="/assets/css/site.css" />
         <link rel="stylesheet" href="/assets/css/codex.css" />
-        <link rel="stylesheet" href="/assets/css/fold.css" />
-        <link rel="stylesheet" href="/assets/css/fold-flat.css" media="not all" id="fd-flat-css" />
-        <noscript><link rel="stylesheet" href="/assets/css/fold-flat.css" /></noscript>
+        <link rel="stylesheet" href="/assets/css/dive.css" />
       </head>
       <body>
         <a className="skip-link" href="#main">
@@ -69,7 +67,7 @@ export default function RootLayout({ children }) {
         <Script src="/assets/js/vendor/gsap.min.js" strategy="afterInteractive" />
         <Script src="/assets/js/site.js" strategy="afterInteractive" />
         <Script src="/assets/js/penalty.js" strategy="afterInteractive" />
-        <Script src="/assets/js/fold.js" strategy="afterInteractive" />
+        <Script src="/assets/js/dive.js" strategy="afterInteractive" />
       </body>
     </html>
   );
