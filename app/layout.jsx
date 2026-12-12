@@ -55,6 +55,7 @@ export default function RootLayout({ children }) {
         <link rel="stylesheet" href="/assets/css/site.css" />
         <link rel="stylesheet" href="/assets/css/codex.css" />
         <link rel="stylesheet" href="/assets/css/pinball.css" />
+        <link rel="stylesheet" href="/assets/css/scent.css" />
       </head>
       <body>
         <a className="skip-link" href="#main">

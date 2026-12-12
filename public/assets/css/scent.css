@@ -1,0 +1,19 @@
+/* A wordless film. The only chrome is the mark and five dots. */
+html.pin-home { background: #050808; }
+.sc, .sc * { box-sizing: border-box; }
+.sc { position: fixed; inset: 0; background: #050808; color: #ece7da; overflow: hidden; }
+.sc-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+.sc-seo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+html.sc-flat .sc { background: radial-gradient(900px 600px at 50% 70%, #3b1d0c, #050808 70%); }
+.sc-mark { position: absolute; left: 26px; top: 24px; width: 30px; z-index: 3; opacity: 0; transition: opacity 1.6s 1.4s, transform .6s cubic-bezier(.2,.7,.1,1); display: block; }
+.sc-mark svg { width: 100%; display: block; } .sc-mark svg path { fill: #ece7da !important; }
+.sc-mark:hover { transform: scale(1.12); } .sc-mark:focus-visible { outline: 2px solid #ea5a30; outline-offset: 6px; }
+html.sc-ready .sc-mark { opacity: .8; }
+.sc-dots { position: absolute; right: 26px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 14px; z-index: 3; opacity: 0; transition: opacity 1.6s 1.6s; }
+html.sc-ready .sc-dots { opacity: 1; }
+.sc-dots button { all: unset; box-sizing: border-box; cursor: pointer; width: 14px; height: 14px; display: grid; place-items: center; }
+.sc-dots button::after { content: ''; width: 5px; height: 5px; border-radius: 50%; background: rgba(236,231,218,.35); transition: transform .5s cubic-bezier(.2,.7,.1,1), background .5s, box-shadow .5s; }
+.sc-dots button:hover::after { background: rgba(236,231,218,.8); }
+.sc-dots button.on::after { background: #ea5a30; transform: scale(1.7); box-shadow: 0 0 14px 2px rgba(234,90,48,.6); }
+.sc-dots button:focus-visible { outline: 2px solid #ea5a30; outline-offset: 2px; border-radius: 50%; }
+@media (max-width: 700px) { .sc-mark { left: 18px; top: 18px; width: 26px; } .sc-dots { right: 14px; gap: 12px; } }
