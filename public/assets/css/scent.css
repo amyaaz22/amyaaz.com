@@ -17,3 +17,44 @@ html.sc-ready .sc-dots { opacity: 1; }
 .sc-dots button.on::after { background: #ea5a30; transform: scale(1.7); box-shadow: 0 0 14px 2px rgba(234,90,48,.6); }
 .sc-dots button:focus-visible { outline: 2px solid #ea5a30; outline-offset: 2px; border-radius: 50%; }
 @media (max-width: 700px) { .sc-mark { left: 18px; top: 18px; width: 26px; } .sc-dots { right: 14px; gap: 12px; } }
+
+/* sections as lens */
+html.sc-on .pb-p { display: none; position: fixed; inset: 0; z-index: 6; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; pointer-events: none;
+  padding: clamp(80px, 13vh, 140px) max(7vw, calc((100vw - 920px) / 2)) 16vh;
+  background: radial-gradient(1100px 760px at 85% 6%, rgba(120,60,18,.38), transparent 70%), radial-gradient(900px 600px at 0% 100%, rgba(234,90,48,.10), transparent 70%), rgba(7,5,4,.965);
+  clip-path: circle(0px at var(--ix, 50%) var(--iy, 50%)); transition: clip-path .9s cubic-bezier(.76,0,.18,1); }
+html.sc-on .pb-p.on { display: block; }
+html.sc-on .pb-panels { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+html.sc-on .pb-p.on { display: block; }
+html.sc-on .pb-p.open { clip-path: circle(160vmax at var(--ix, 50%) var(--iy, 50%)); pointer-events: auto; }
+.pb-iris { position: fixed; left: var(--ix, 50%); top: var(--iy, 50%); width: 320vmax; height: 320vmax; margin: -160vmax 0 0 -160vmax; border-radius: 50%; border: 1.5px solid rgba(234,90,48,.9); box-shadow: 0 0 40px 6px rgba(234,90,48,.45), inset 0 0 60px rgba(234,90,48,.25); transform: scale(0); opacity: 1; pointer-events: none; z-index: 7; transition: transform .9s cubic-bezier(.76,0,.18,1), opacity .35s .55s; }
+.pb-iris.go { transform: scale(1); opacity: 0; }
+html.sc-on .pb-p > * { opacity: 0; transform: translateY(26px); }
+html.sc-on .pb-p.open > * { animation: pbRise .9s cubic-bezier(.2,.7,.1,1) both; }
+html.sc-on .pb-p.open > :nth-child(2) { animation-delay: .5s; } html.sc-on .pb-p.open > :nth-child(3) { animation-delay: .6s; } html.sc-on .pb-p.open > :nth-child(4) { animation-delay: .7s; }
+html.sc-on .pb-p.open > :nth-child(5) { animation-delay: .8s; } html.sc-on .pb-p.open > :nth-child(6) { animation-delay: .9s; } html.sc-on .pb-p.open > :nth-child(n+7) { animation-delay: 1s; }
+html.sc-on .pb-p.open > .pb-x { animation-delay: .75s; } html.sc-on .pb-p.open > .pb-num { animation: pbNum 1.3s cubic-bezier(.2,.7,.1,1) .45s both; }
+html.sc-on .pb-p.open .hh { animation: pbMask 1s cubic-bezier(.2,.7,.1,1) .55s both; }
+html.sc-on .pb-p .pb-svc li, html.sc-on .pb-p .pb-steps li, html.sc-on .pb-p .pb-clock li, html.sc-on .pb-p .pb-idx li { opacity: 0; transform: translateX(-18px); }
+html.sc-on .pb-p.open .pb-svc li, html.sc-on .pb-p.open .pb-steps li, html.sc-on .pb-p.open .pb-clock li, html.sc-on .pb-p.open .pb-idx li { animation: pbSlide .8s cubic-bezier(.2,.7,.1,1) both; }
+html.sc-on .pb-p.open li:nth-child(1) { animation-delay: .8s; } html.sc-on .pb-p.open li:nth-child(2) { animation-delay: .88s; } html.sc-on .pb-p.open li:nth-child(3) { animation-delay: .96s; } html.sc-on .pb-p.open li:nth-child(4) { animation-delay: 1.04s; } html.sc-on .pb-p.open li:nth-child(5) { animation-delay: 1.12s; } html.sc-on .pb-p.open li:nth-child(6) { animation-delay: 1.2s; } html.sc-on .pb-p.open li:nth-child(n+7) { animation-delay: 1.28s; }
+@keyframes pbRise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes pbSlide { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: none; } }
+@keyframes pbMask { from { opacity: 1; transform: translateY(30px); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(-12% -2% -12% -2%); } }
+@keyframes pbNum { from { opacity: 0; transform: translateY(40px) scale(.96); } to { opacity: .9; transform: none; } }
+html.sc-on .pb-num { position: absolute; right: max(5vw, calc((100vw - 1100px) / 2)); top: clamp(60px, 9vh, 110px); font: 300 clamp(110px, 17vw, 260px)/.8 var(--serif); color: transparent; -webkit-text-stroke: 1.2px rgba(234,90,48,.55); pointer-events: none; letter-spacing: -.04em; }
+.pb-num { display: none; }
+html.sc-on .pb-x { display: block; all: unset; position: fixed; right: 26px; top: 22px; z-index: 8; cursor: pointer; font: 500 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); padding: 11px 16px; border: 1px solid rgba(236,231,218,.3); border-radius: 99px; background: rgba(6,19,23,.6); backdrop-filter: blur(8px); }
+html.sc-on .pb-x:hover { border-color: var(--v); color: var(--v); } html.sc-on .pb-x:focus-visible { outline: 2px solid var(--v); outline-offset: 3px; }
+@keyframes pbPulse { 50% { box-shadow: 0 0 0 10px rgba(234,90,48,.18); } }
+
+html.sc-on .pb-panels { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+html.sc-open .sc-chips, html.sc-open .sc-dots, html.sc-open .sc-mark { opacity: 0 !important; pointer-events: none; }
+.sc-chips { position: absolute; left: 26px; top: 50%; transform: translateY(-50%); z-index: 3; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; opacity: 0; transition: opacity 1.6s 1.8s; }
+html.sc-ready .sc-chips { opacity: 1; }
+.sc-chips button { all: unset; box-sizing: border-box; cursor: pointer; font: 500 11px/1 var(--mono, ui-monospace, monospace); letter-spacing: .16em; text-transform: uppercase; color: rgba(236,231,218,.5); padding: 9px 0; transition: color .4s, transform .5s cubic-bezier(.2,.7,.1,1); }
+.sc-chips button:hover { color: #ece7da; transform: translateX(5px); } .sc-chips button:focus-visible { outline: 2px solid #ea5a30; outline-offset: 3px; }
+html:not(.sc-on) .sc-chips, html:not(.sc-on) .sc-dots { display: none; }
+@media (max-width: 860px) { .sc-chips { left: 14px; right: 14px; top: auto; bottom: 14px; transform: none; flex-direction: row; gap: 14px; overflow-x: auto; scrollbar-width: none; } .sc-chips button { flex: none; } html.sc-on .pb-p { padding: 84px 22px 18vh; } html.sc-on .pb-x { right: 14px; top: 14px; } html.sc-on .pb-num { font-size: 120px; right: 14px; top: 70px; } }
+html.sc-flat .pb-p { padding: 6vh max(6vw, calc((100vw - 900px)/2)); }
+.sc.pb{background:#050403}
