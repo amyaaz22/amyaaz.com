@@ -28,6 +28,7 @@ export default function Maison() {
         <h1>Amyaaz Aumeer, Digital Solutions Architect and Zoho Developer in Mauritius</h1>
         <p>Zoho Creator, Deluge, Zoho Flow and Catalyst systems for businesses in Mauritius, the Middle East and Africa. Write to {site.email}.</p>
       </div>
+      <canvas className="mz-intro" id="mz-intro" aria-hidden="true" />
       <MaisonEngine />
     </div>
     </>

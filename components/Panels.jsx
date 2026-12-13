@@ -29,7 +29,7 @@ export default function Panels() {
       <div className="pb-panels">
         <section className="pb-p" data-sec="about" aria-label="About">
           <button type="button" className="pb-x" aria-label="Close">Close</button>
-          <p className="kk">About</p>
+          <p className="kk" data-no="01">About</p>
           <h2 className="hh">I engineer what <em>does not exist yet.</em></h2>
           <div className="pb-row">
             <img className="pb-face" src="/assets/img/amyaaz-aumeer-portrait.webp" width="800" height="1000" alt="Amyaaz Aumeer" decoding="async" loading="lazy" />
@@ -49,25 +49,25 @@ export default function Panels() {
 
         <section className="pb-p" data-sec="services" aria-label="Services">
           <button type="button" className="pb-x" aria-label="Close">Close</button>
-          <p className="kk">Services</p>
+          <p className="kk" data-no="02">Services</p>
           <h2 className="hh">Six ways I <em>make systems talk.</em></h2>
           <ol className="pb-svc">
-            {SERVICES.map((s, i) => (<li key={i} data-i={i}><span className="kk">{String(i + 1).padStart(2, '0')}</span><b>{s[0]}</b><span className="bd">{s[1]}</span></li>))}
+            {SERVICES.map((s, i) => (<li key={i} data-i={i} style={{ '--i': i }}><span className="kk">{String(i + 1).padStart(2, '0')}</span><b>{s[0]}</b><span className="bd">{s[1]}</span></li>))}
           </ol>
         </section>
 
         <section className="pb-p" data-sec="process" aria-label="How it works">
           <button type="button" className="pb-x" aria-label="Close">Close</button>
-          <p className="kk">Four steps, one person accountable</p>
+          <p className="kk" data-no="03">Four steps, one person accountable</p>
           <h2 className="hh">Scope. Architect. <em>Build. Hand over.</em></h2>
           <ol className="pb-steps">
-            {STEPS.map((s, i) => (<li key={i}><span className="num" aria-hidden="true">{s[0]}</span><div><b>{s[1]}</b><span className="bd">{s[2]}</span></div></li>))}
+            {STEPS.map((s, i) => (<li key={i} style={{ '--i': i }}><span className="num" aria-hidden="true">{s[0]}</span><div><b>{s[1]}</b><span className="bd">{s[2]}</span></div></li>))}
           </ol>
         </section>
 
         <section className="pb-p" data-sec="reach" aria-label="Where I work">
           <button type="button" className="pb-x" aria-label="Close">Close</button>
-          <p className="kk">Where I work</p>
+          <p className="kk" data-no="04">Where I work</p>
           <h2 className="hh">Based in Mauritius. Delivering across the <em>Middle East and Africa.</em></h2>
           <ul className="pb-facts">
             <li><b>UTC+4</b><span className="bd">The same time zone as the UAE.</span></li>
@@ -80,22 +80,32 @@ export default function Panels() {
 
         <section className="pb-p" data-sec="writing" aria-label="Credentials, press and writing">
           <button type="button" className="pb-x" aria-label="Close">Close</button>
-          <p className="kk">On the record</p>
+          <p className="kk" data-no="05">On the record</p>
           <h2 className="hh">Certified by Zoho. <em>Featured in the press.</em></h2>
-          <p className="ld">Amyaaz Aumeer, Certified Creator Developer, Associate. ID: ZCCA2474. Issued 21 Jan 2025 by Zoho. Valid for 2 years.</p>
-          <a className="pb-tl" href={site.certUrl} target="_blank" rel="noopener">Verify credential</a>
-          <p className="bd">Business Magazine, Mauritius: MetaBox Technology&nbsp;: quand les logiciels se parlent enfin.</p>
-          <a className="pb-tl" href={site.pressUrl} target="_blank" rel="noopener">Read the feature</a>
+          <div className="pb-two">
+            <div className="pb-cert">
+              <span className="cl">Credential</span>
+              <p className="ct">Certified Creator Developer, Associate</p>
+              <p className="cm">Amyaaz Aumeer. ID ZCCA2474. Issued 21 Jan 2025 by Zoho. Valid for 2 years.</p>
+              <a className="pb-tl" href={site.certUrl} target="_blank" rel="noopener">Verify credential</a>
+            </div>
+            <div className="pb-press">
+              <span className="cl">In the press</span>
+              <p className="pq">MetaBox Technology&nbsp;: quand les logiciels se parlent enfin.</p>
+              <p className="cm">Business Magazine, Mauritius</p>
+              <a className="pb-tl" href={site.pressUrl} target="_blank" rel="noopener">Read the feature</a>
+            </div>
+          </div>
           <p className="kk" style={{ marginTop: 22 }}>Writing</p>
           <ol className="pb-idx">
-            {list.map((a, i) => (<li key={a.slug}><a href={`/articles/${a.slug}/`}><span className="kk">{String(i + 1).padStart(2, '0')}</span><span>{a.title}</span></a></li>))}
+            {list.map((a, i) => (<li key={a.slug} style={{ '--i': i }}><a href={`/articles/${a.slug}/`}><span className="kk">{String(i + 1).padStart(2, '0')}</span><span>{a.title}</span></a></li>))}
           </ol>
           <a className="pb-tl" href="/articles/">All articles</a>
         </section>
 
         <section className="pb-p" data-sec="questions" aria-label="Questions">
           <button type="button" className="pb-x" aria-label="Close">Close</button>
-          <p className="kk">Questions</p>
+          <p className="kk" data-no="06">Questions</p>
           <h2 className="hh">Things people <em>ask first.</em></h2>
           <div className="pb-faq">
             {FAQ.map((q, i) => (<details key={i} open={i === 0}><summary>{q[0]}</summary><p className="bd">{q[1]}</p></details>))}
@@ -104,7 +114,7 @@ export default function Panels() {
 
         <section className="pb-p" data-sec="contact" aria-label="Contact" id="contact">
           <button type="button" className="pb-x" aria-label="Close">Close</button>
-          <p className="kk">Write to me</p>
+          <p className="kk" data-no="07">Write to me</p>
           <h2 className="hh">Tell me what you need <em>built.</em></h2>
           <p className="bd">A custom Creator app, a Deluge automation, an MRA e-invoicing integration or a full Zoho implementation. Based in Mauritius, available for local and remote projects.</p>
           <a className="pb-mail" href={`mailto:${site.email}`}>{site.email}</a>
