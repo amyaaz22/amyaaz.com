@@ -7,6 +7,8 @@ const NAMES = ['Ambre Noir', 'Safran Royal', 'Oud Impérial', 'Musc Méridien', 
 
 export default function Maison() {
   return (
+    <>
+    <div className="mz-scroll" aria-hidden="true" />
     <div className="sc pb mz" id="sc">
       <img className="mz-img" id="mz-img" src="/assets/maison/shelf.jpg" alt="" decoding="async" fetchPriority="high" />
       <canvas className="sc-gl" id="sc-gl" aria-hidden="true" />
@@ -16,6 +18,8 @@ export default function Maison() {
           <button type="button" key={id} data-open={id} data-i={i} aria-label={NAMES[i] + ', ' + label}><span>{NAMES[i]}</span></button>
         ))}
       </div>
+      <div className="mz-cap" id="mz-cap"><span className="mz-n" id="mz-n">01 / 07</span><h2 className="mz-t" id="mz-t">Ambre Noir</h2><button type="button" className="mz-o" id="mz-o">Open about</button></div>
+      <div className="mz-hint" id="mz-hint">Scroll</div>
       <nav className="sc-chips" aria-label="Sections">
         {CHIPS.map(([id, label]) => (<button type="button" key={id} data-open={id}>{label}</button>))}
       </nav>
@@ -26,5 +30,6 @@ export default function Maison() {
       </div>
       <MaisonEngine />
     </div>
+    </>
   );
 }
