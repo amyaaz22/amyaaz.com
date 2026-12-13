@@ -1,0 +1,14 @@
+/* The shelf: a photographic scene lifted into depth. */
+.mz { background: #050403; }
+.mz-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; -webkit-user-drag: none; }
+.mz.contain .mz-img { object-fit: contain; }
+.mz .sc-gl { opacity: 0; transition: opacity 1.2s ease; cursor: default; }
+html.sc-ready .mz .sc-gl { opacity: 1; }
+.mz-hit { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.mz-hit button { all: unset; position: absolute; cursor: pointer; pointer-events: auto; border-radius: 18px; -webkit-tap-highlight-color: transparent; }
+.mz-hit button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.mz-hit button:focus-visible { outline: 1px solid rgba(255,214,150,.8); outline-offset: 4px; }
+html.sc-open .mz-hit { pointer-events: none; }
+html.sc-open .mz-hit button { pointer-events: none; }
+.mz .sc-chips { display: none; }
+@media (max-width: 860px) { .mz .sc-chips { display: flex; } }
