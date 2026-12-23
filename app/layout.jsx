@@ -11,6 +11,7 @@ import '@fontsource-variable/newsreader/opsz.css';
 import '@fontsource-variable/newsreader/opsz-italic.css';
 import '@fontsource-variable/hanken-grotesk/wght.css';
 import '@fontsource-variable/spline-sans-mono/wght.css';
+import '@fontsource-variable/bodoni-moda/opsz.css';
 import '@fontsource/amiri/arabic-400.css';
 import '@fontsource/cairo/arabic-600.css';
 import Header from '../components/Header';
@@ -54,9 +55,7 @@ export default function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: homeScript }} />
         <link rel="stylesheet" href="/assets/css/site.css" />
         <link rel="stylesheet" href="/assets/css/codex.css" />
-        <link rel="stylesheet" href="/assets/css/pinball.css" />
-        <link rel="stylesheet" href="/assets/css/scent.css" />
-        <link rel="stylesheet" href="/assets/css/maison.css" />
+        <link rel="stylesheet" href="/assets/css/vitrine.css" />
       </head>
       <body>
         <a className="skip-link" href="#main">
