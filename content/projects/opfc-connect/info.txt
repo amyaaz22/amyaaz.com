@@ -1,6 +1,6 @@
 name: OPFC Connect
 kind: Web app
 year: 2026
-order: 50
+order: 10
 text: Players, training, attendance and fees for a football academy in Pailles.
 note: Sample data.

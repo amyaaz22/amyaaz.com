@@ -1,7 +1,7 @@
-# Adding a project to the museum
+# Adding a project
 
 1. Make a folder here. Its name can be anything, for example `my-new-map`.
-2. Put one or two screenshots in it (PNG, JPG or WebP, any size, wide ones look best). If there are two, name them `1` and `2`: the first hangs on the ceiling, the second appears as you stay under it.
+2. Put one or two screenshots in it (PNG, JPG or WebP, any size, wide ones look best). If there are two, name them `1` and `2`: the first is the one shown.
 3. Add a file called `info.txt`:
 
 ```
@@ -16,10 +16,10 @@ link: Open it | https://example.com
 
 Only `name`, `kind` and `text` are needed.
 
-- `order` decides where it hangs. Lower numbers come first. Leave it out and it goes last.
-- `hang: no` keeps it off the ceiling but still in the index. Hang the best ones, list the rest.
+- `order` decides where it comes in the run. Lower numbers come first. Leave it out and it goes last.
+- `hang: no` keeps it out of the run but still in the index. Run the best ones, list the rest.
 - `link` is the words, then `|`, then the address.
 - To take a project down, delete its folder.
 
-The site resizes the pictures, hangs the work and updates the index by itself. If something is missing, the build stops and says which file to fix.
+The site resizes the pictures, builds its piece of the run and updates the index by itself. If something is missing, the build stops and says which file to fix.
 Check that a screenshot shows no real names, phone numbers or client details before adding it.

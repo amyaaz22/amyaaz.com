@@ -1,5 +1,5 @@
 name: Atelier Tailleur
 kind: Website
 year: 2026
-order: 60
+order: 30
 text: Fittings, orders and a shop for a tailoring studio. University project, made with a teammate.

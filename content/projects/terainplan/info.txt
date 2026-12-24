@@ -1,6 +1,6 @@
 name: TerainPlan
 kind: Web app
 year: 2026
-order: 40
+order: 20
 text: A plot of land, a budget and a house style in. A house in 3D out.
 link: See the code | https://github.com/amyaaz22/terain-plan---house-generator

@@ -1,6 +1,6 @@
 name: Dodo’s Compass
 kind: Website
 year: 2025
-order: 70
+order: 50
 text: Mauritius, above the water and below it.
 link: See the code | https://github.com/amyaaz22/dodos-compass
