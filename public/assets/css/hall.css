@@ -26,7 +26,7 @@ html.pin-home .nav, html.pin-home .dock, html.pin-home footer.ink, html.pin-home
 .hl-p span { position: absolute; right: calc(100% + 12px); top: 50%; transform: translateY(-50%); white-space: nowrap; font-size: 15px; line-height: 1; padding: 8px 10px; background: rgba(8,7,6,.84); color: var(--ink); opacity: 0; pointer-events: none; transition: opacity .2s; } .hl-p button[style*="column:1"] span, .hl-p button[style*="column: 1"] span { right: calc(100% + 12px); } .hl-p button[style*="column:2"] span, .hl-p button[style*="column: 2"] span { right: calc(100% + 49px); }
 .hl-p button:is(:hover, :focus-visible) span { opacity: 1; }
 @media (max-aspect-ratio: 85/100) {
-  .hl { font-size: 16px; } .hl-m { left: 14px; top: 12px; } .live .hl-w { grid-template-columns: 1fr; row-gap: 10px; padding-bottom: max(22px, env(safe-area-inset-bottom)); } .hl-w h2 { font-size: clamp(30px, 9vw, 46px); } .live .hl-t1 { top: auto; bottom: 0; padding-top: 80px; background: linear-gradient(to top, rgba(8,7,6,.9), rgba(8,7,6,.6) 60%, transparent); } .hl-p { top: 14px; }
+  .hl { font-size: 16px; } .hl-m { left: 14px; top: 12px; } .live .hl-w { grid-template-columns: 1fr; row-gap: 10px; background: linear-gradient(to top, rgba(8,7,6,.97), rgba(8,7,6,.88) 68%, transparent); padding-bottom: max(22px, env(safe-area-inset-bottom)); } .hl-w h2 { font-size: clamp(30px, 9vw, 46px); } .live .hl-t1 { top: auto; bottom: 0; padding-top: 80px; background: linear-gradient(to top, rgba(8,7,6,.9), rgba(8,7,6,.6) 60%, transparent); } .hl-p { top: 14px; }
 }
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) { .hl { font-size: 14px; } .live .hl-w { padding-top: 50px; } }
 /* no WebGL, or no script: the same work, on a wall */
