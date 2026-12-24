@@ -1,0 +1,8 @@
+name: Stall Layout Plotter
+kind: Map
+year: 2026
+order: 10
+scene: fair
+text: Plans a food fair at true scale, on 60 cm tiles.
+note: Sample layout.
+link: See the code | https://github.com/amyaaz22/fair-stall-layout-plotter

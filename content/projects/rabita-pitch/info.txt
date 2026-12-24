@@ -1,0 +1,6 @@
+name: Rabita Pitch Walkthrough
+kind: Map
+year: 2026
+order: 20
+text: A courtyard rebuilt in 3D, to plan a football tournament inside it.
+link: Walk the pitch | https://rabita-pitch-walkthrough.vercel.app

@@ -1,0 +1,123 @@
+[
+ {
+  "slug": "stall-layout-plotter",
+  "name": "Stall Layout Plotter",
+  "kind": "Map",
+  "year": "2026",
+  "text": "Plans a food fair at true scale, on 60 cm tiles.",
+  "note": "Sample layout.",
+  "link": {
+   "text": "See the code",
+   "url": "https://github.com/amyaaz22/fair-stall-layout-plotter"
+  },
+  "img": [
+   "stall-layout-plotter-1"
+  ],
+  "hang": true,
+  "scene": "fair",
+  "order": 10
+ },
+ {
+  "slug": "rabita-pitch",
+  "name": "Rabita Pitch Walkthrough",
+  "kind": "Map",
+  "year": "2026",
+  "text": "A courtyard rebuilt in 3D, to plan a football tournament inside it.",
+  "note": null,
+  "link": {
+   "text": "Walk the pitch",
+   "url": "https://rabita-pitch-walkthrough.vercel.app"
+  },
+  "img": [
+   "rabita-pitch-1"
+  ],
+  "hang": true,
+  "scene": null,
+  "order": 20
+ },
+ {
+  "slug": "pitchside",
+  "name": "Pitchside",
+  "kind": "Web app",
+  "year": "2026",
+  "text": "Runs a tournament from the live draw to the final whistle.",
+  "note": "Sample teams.",
+  "link": {
+   "text": "Open Pitchside",
+   "url": "https://pitchside-amz-22.vercel.app"
+  },
+  "img": [
+   "pitchside-1",
+   "pitchside-2"
+  ],
+  "hang": true,
+  "scene": null,
+  "order": 30
+ },
+ {
+  "slug": "terainplan",
+  "name": "TerainPlan",
+  "kind": "Web app",
+  "year": "2026",
+  "text": "A plot of land, a budget and a house style in. A house in 3D out.",
+  "note": null,
+  "link": {
+   "text": "See the code",
+   "url": "https://github.com/amyaaz22/terain-plan---house-generator"
+  },
+  "img": [
+   "terainplan-1"
+  ],
+  "hang": true,
+  "scene": null,
+  "order": 40
+ },
+ {
+  "slug": "opfc-connect",
+  "name": "OPFC Connect",
+  "kind": "Web app",
+  "year": "2026",
+  "text": "Players, training, attendance and fees for a football academy in Pailles.",
+  "note": "Sample data.",
+  "link": null,
+  "img": [
+   "opfc-connect-1"
+  ],
+  "hang": true,
+  "scene": null,
+  "order": 50
+ },
+ {
+  "slug": "atelier-tailleur",
+  "name": "Atelier Tailleur",
+  "kind": "Website",
+  "year": "2026",
+  "text": "Fittings, orders and a shop for a tailoring studio. University project, made with a teammate.",
+  "note": null,
+  "link": null,
+  "img": [
+   "atelier-tailleur-1"
+  ],
+  "hang": true,
+  "scene": null,
+  "order": 60
+ },
+ {
+  "slug": "dodos-compass",
+  "name": "Dodo’s Compass",
+  "kind": "Website",
+  "year": "2025",
+  "text": "Mauritius, above the water and below it.",
+  "note": null,
+  "link": {
+   "text": "See the code",
+   "url": "https://github.com/amyaaz22/dodos-compass"
+  },
+  "img": [
+   "dodos-compass-1"
+  ],
+  "hang": true,
+  "scene": null,
+  "order": 70
+ }
+]
