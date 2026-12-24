@@ -1,5 +1,5 @@
 import { person, website, ORIGIN } from '../lib/content';
-import Desk from '../components/Desk';
+import Hall from '../components/Hall';
 
 const title = 'Amyaaz Aumeer | Digital Solutions Architect and Zoho Developer in Mauritius';
 const description =
@@ -67,7 +67,7 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonld) }} />
       <main id="main">
-        <Desk />
+        <Hall />
       </main>
     </>
   );

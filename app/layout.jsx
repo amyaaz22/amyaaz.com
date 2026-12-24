@@ -1,4 +1,5 @@
 import Script from 'next/script';
+import '@fontsource-variable/archivo/standard.css';
 import '@fontsource/im-fell-english/400.css';
 import '@fontsource/im-fell-english/400-italic.css';
 import '@fontsource/cormorant-garamond/500.css';
@@ -54,7 +55,7 @@ export default function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: homeScript }} />
         <link rel="stylesheet" href="/assets/css/site.css" />
         <link rel="stylesheet" href="/assets/css/codex.css" />
-        <link rel="stylesheet" href="/assets/css/desk.css" />
+        <link rel="stylesheet" href="/assets/css/hall.css" />
       </head>
       <body>
         <a className="skip-link" href="#main">
