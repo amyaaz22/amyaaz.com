@@ -4,7 +4,7 @@ import { site } from '../lib/content';
 
 /* r and c place each work on the ceiling as you see it lying back: the far end of the hall is at the bottom. */
 const works = [
-  { r: 3, c: 1, name: 'Stall Layout Plotter', img: ['fair', 'fair2'], text: 'Plans a food fair at true scale. Trace a stall on 60 cm tiles and it gives you the floor area. The hall you are standing in is its default: 30.8 by 20.5 metres.', note: 'Shown with a sample layout.', href: 'https://github.com/amyaaz22/fair-stall-layout-plotter', link: 'See the code' },
+  { r: 3, c: 1, name: 'Stall Layout Plotter', img: ['plan'], stage: true, text: 'Plans a food fair at true scale. This hall is its default size, 30.8 by 20.5 metres, so the plan fits the floor below you. Keep scrolling.', note: 'Sample layout.', href: 'https://github.com/amyaaz22/fair-stall-layout-plotter', link: 'See the code' },
   { r: 4, c: 1, name: 'Rabita Pitch Walkthrough', img: ['rabita'], text: 'A courtyard rebuilt in 3D for a football tournament. Walk through it, look down on it, and switch between the two pitch sizes.', href: 'https://rabita-pitch-walkthrough.vercel.app', link: 'Walk the pitch' },
   { r: 4, c: 2, name: 'Pitchside', img: ['pitch2', 'pitch'], text: 'Runs a football tournament from the live draw to the final: fixtures, scoring, and a display for the big screen.', note: 'Shown with sample teams.', href: 'https://pitchside-amz-22.vercel.app', link: 'Open Pitchside' },
   { r: 3, c: 2, name: 'TerainPlan', img: ['terain2'], text: 'Give it a plot of land, one of four Mauritian house styles and a budget, and it stands the house up in 3D.', href: 'https://github.com/amyaaz22/terain-plan---house-generator', link: 'See the code' },
@@ -28,7 +28,7 @@ export default function Hall() {
       <section className="hl-s hl-short"><div className="hl-t" /></section>
 
       {works.map((w) => (
-        <section className={'hl-s' + (w.img[1] ? ' hl-two' : '')} key={w.name}><div className="hl-t hl-w">
+        <section className={'hl-s' + (w.stage ? ' hl-stage' : w.img[1] ? ' hl-two' : '')} key={w.name}><div className="hl-t hl-w">
           {w.img.map((i) => <img key={i} src={'/assets/hall/' + i + '.webp'} alt={w.name + ' on screen'} width="1600" height="1000" loading="lazy" />)}
           <h2>{w.name}</h2>
           <div><p>{w.text}{w.note ? <small> {w.note}</small> : null}</p>{w.href ? <a href={w.href} target="_blank" rel="noopener">{w.link}</a> : null}</div>
@@ -42,6 +42,9 @@ export default function Hall() {
           <nav aria-label="More"><a href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a><a href={site.github} target="_blank" rel="noopener">GitHub</a><a href="/articles/">Writing</a><a href={site.pressUrl} target="_blank" rel="noopener">Press</a></nav></div>
       </div></section>
 
+      <div className="hl-h" aria-live="off"><p><b>0</b> stalls</p><p><i>0.0</i> m²</p><small><span className="m">Drag on the floor to add your own</span><span className="t">Tap the floor to add your own</span></small></div>
+      <div className="hl-g" aria-hidden="true" />
+      <button type="button" className="hl-n" aria-pressed="false">Sound off</button>
       <nav className="hl-p" aria-label="Plan of the ceiling">
         {[...works, { r: 2, c: 1, name: 'Contact', open: true }].map((w, i) => <button key={w.name} type="button" data-i={i + 3} className={w.open ? 'open' : undefined} style={{ gridRow: w.r, gridColumn: w.c }}><span>{w.name}</span></button>)}
       </nav>

@@ -5,7 +5,7 @@ html.pin-home .nav, html.pin-home .dock, html.pin-home footer.ink, html.pin-home
 .hl-c { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh; opacity: 0; transition: opacity 1.4s; } .hl.on .hl-c { opacity: 1; }
 .hl-m { position: fixed; z-index: 4; left: 22px; top: 18px; width: 44px; height: 44px; opacity: .92; --accent: var(--ink); } .hl-m svg { width: 100%; height: 100%; display: block; }
 .hl :is(h1, h2, p, a, button) { margin: 0; color: inherit; font-family: 'Archivo Variable', system-ui, sans-serif; } .hl :is(a, button):focus-visible { outline: 2px solid var(--sun); outline-offset: 4px; }
-.live .hl-s { height: 165vh; } .live .hl-two { height: 220vh; } .live .hl-short { height: 130vh; } .live .hl-last { height: 100vh; height: 100svh; }
+.live .hl-s { height: 165vh; } .live .hl-two { height: 220vh; } .live .hl-stage { height: 620vh; } .live .hl-short { height: 130vh; } .live .hl-last { height: 100vh; height: 100svh; }
 .live .hl-t { position: fixed; z-index: 3; left: 0; right: 0; bottom: 0; padding: 0 clamp(22px, 5vw, 76px) clamp(24px, 4.6vh, 46px); opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .35s, transform .5s, visibility 0s .35s; pointer-events: none; }
 .live .hl-t.in { opacity: 1; visibility: visible; transform: none; transition: opacity .7s .1s, transform .9s cubic-bezier(.2,.7,.2,1) .1s, visibility 0s; } .live .hl-t.in > * { pointer-events: auto; }
 .live .hl-t0 h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -31,3 +31,11 @@ html.pin-home .nav, html.pin-home .dock, html.pin-home footer.ink, html.pin-home
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) { .hl { font-size: 14px; } .live .hl-w { padding-top: 50px; } }
 /* no WebGL, or no script: the same work, on a wall */
 .hl:not(.live) .hl-c, .hl:not(.live) .hl-m { display: none; } .hl:not(.live) { max-width: 1100px; margin: 0 auto; padding: 8vh 22px; } .hl:not(.live) .hl-s { margin: 0 0 12vh; } .hl:not(.live) h1 { font-size: clamp(44px, 9vw, 110px); line-height: .95; letter-spacing: -.03em; } .hl:not(.live) img { width: 100%; height: auto; display: block; margin-bottom: 18px; } .hl:not(.live) .hl-raise { display: none; }
+
+.hl-h, .hl-g, .hl-n { display: none; } .live :is(.hl-h, .hl-g, .hl-n) { display: block; }
+.hl-h { position: fixed; z-index: 3; left: clamp(22px, 5vw, 76px); top: 15vh; opacity: 0; visibility: hidden; transition: opacity .5s, visibility 0s .5s; pointer-events: none; } .hl-h.in { opacity: 1; visibility: visible; transition: opacity .8s; }
+.hl .hl-h p { font-size: clamp(28px, 3.6vw, 60px); line-height: 1.04; letter-spacing: -.035em; font-weight: 560; font-stretch: 88%; font-variant-numeric: tabular-nums; } .hl-h :is(b, i) { font-weight: inherit; font-style: normal; }
+.hl-h small { display: block; margin-top: 12px; font-size: 17px; color: var(--sun); opacity: 0; transition: opacity .8s; } .hl-h.done small { opacity: 1; } .hl-h .t { display: none; } @media (pointer: coarse) { .hl-h .t { display: inline; } .hl-h .m { display: none; } }
+.hl-g { position: fixed; z-index: 6; left: 0; top: 0; padding: 7px 11px; font-variant-numeric: tabular-nums; color: #14110c; background: var(--sun); border-radius: 2px; opacity: 0; pointer-events: none; } .hl-g.in { opacity: 1; }
+.hl .hl-n { position: fixed; z-index: 5; right: clamp(16px, 2.4vw, 34px); bottom: 14px; min-height: 44px; padding: 0 4px; font-size: 15px; color: var(--dim); background: none; border: 0; cursor: pointer; text-shadow: 0 0 8px #000; } .hl .hl-n:hover { color: var(--ink); } @media (max-aspect-ratio: 85/100) { .hl .hl-n { bottom: auto; top: 12px; right: 104px; } }
+@media (max-aspect-ratio: 85/100) { .hl-h { top: auto; bottom: 26px; } }
