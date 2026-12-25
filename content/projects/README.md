@@ -1,5 +1,7 @@
 # Adding a project
 
+The easy way is the page at `/add/` on the site. To do it by hand:
+
 1. Make a folder here. Its name can be anything, for example `my-new-map`.
 2. Put one or two screenshots in it (PNG, JPG or WebP, any size, wide ones look best). If there are two, name them `1` and `2`: the first is the one shown.
 3. Add a file called `info.txt`:
