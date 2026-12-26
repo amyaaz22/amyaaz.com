@@ -34,3 +34,16 @@ body:has(.ad) { background: #f1ece2; } body:has(.ad) :is(.nav, .dock, footer.ink
 .ad-r { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; } .ad .ad-c { display: flex; align-items: center; gap: 10px; font-weight: 400; } .ad-c input { width: 22px; height: 22px; accent-color: #a8321f; flex: none; } .ad small { font-size: 15px; color: #5b5147; margin-top: -10px; }
 .ad-p { position: relative; aspect-ratio: 16 / 10; place-items: center; overflow: hidden; background: #dcd3c4; border: 1px dashed #8b8073; border-radius: 3px; cursor: pointer; } .ad-p img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; } .ad .ad-p input { position: absolute; inset: 0; opacity: 0; height: 100%; cursor: pointer; }
 .ad ol { list-style: none; margin: 26px 0; padding: 0; } .ad li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 16px; padding: 12px 0; border-top: 1px solid #cbbfae; } .ad li b { display: block; font-size: 20px; font-weight: 520; } .ad li span { color: #5b5147; } .ad-b { display: flex; flex-wrap: wrap; } @media (max-width: 520px) { .ad-r { grid-template-columns: 1fr; } .ad li .q { padding: 0 8px 0 0; margin-right: 8px; } }
+
+/* captions that sit where the scene leaves room */
+.ps-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ps .ps-t ul { list-style: none; margin: 0; padding: 0; }
+.live .ps-side { left: clamp(22px, 4vw, 64px); right: auto; width: min(19vw, 330px); bottom: auto; top: 30vh; display: block; } .live .ps-side > * + * { margin-top: 16px; } .live .ps-side h2 { font-size: clamp(28px, 2.7vw, 46px); }
+.live .ps-list ul { grid-column: 2; display: flex; flex-wrap: wrap; gap: 0 22px; } .ps-list li { padding: 5px 0; }
+.live .ps-write { left: auto; right: clamp(22px, 4vw, 70px); width: min(27vw, 420px); bottom: auto; top: 16vh; display: block; } .live .ps-write > * + * { margin-top: 12px; }
+.ad select { width: 100%; min-height: 48px; padding: 11px 13px; font: inherit; font-weight: 400; background: #fff; border: 1px solid #8b8073; border-radius: 3px; }
+@media (max-aspect-ratio: 9/10) { .live .ps-side { top: auto; left: 22px; right: 22px; width: auto; bottom: calc(70px + env(safe-area-inset-bottom)); } .live .ps-side > * + * { margin-top: 6px; } .live .ps-side h2 { font-size: 27px; } .live .ps-side p { font-size: 15.5px; } .live .ps-write { left: 22px; right: 22px; width: auto; top: auto; bottom: calc(70px + env(safe-area-inset-bottom)); } .live .ps-write > * + * { margin-top: 4px; } .live .ps-list ul { gap: 0 16px; font-size: 15.5px; } }
+@media (min-aspect-ratio: 9/10) { .live .ps-serv { left: 78%; right: clamp(16px, 2vw, 34px); bottom: auto; top: 34vh; display: block; } .live .ps-serv > * + * { margin-top: 12px; } }
+@media (max-aspect-ratio: 9/10) { .live :is(.ps-serv, .ps-first) { color: #fff6ec; } .live .ps-list h2 { margin-bottom: 2px !important; } .live .ps-list li { padding: 3px 0; } }
+.ps .ps-list li a { padding: 0; }
+@media (max-aspect-ratio: 9/10) { .live:has(:is(.ps-serv, .ps-first).in) .ps-next { color: #fff6ec; } }

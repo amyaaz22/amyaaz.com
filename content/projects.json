@@ -5,7 +5,9 @@
   "kind": "Web app",
   "year": "2026",
   "text": "Players, training, attendance and fees for a football academy in Pailles.",
+  "detail": "Coaches, players and parents each get their own view, and attendance is taken by scanning a QR code.",
   "note": "Sample data.",
+  "size": "main",
   "link": null,
   "img": [
    "opfc-connect-1"
@@ -15,45 +17,14 @@
   "order": 10
  },
  {
-  "slug": "terainplan",
-  "name": "TerainPlan",
-  "kind": "Web app",
-  "year": "2026",
-  "text": "A plot of land, a budget and a house style in. A house in 3D out.",
-  "note": null,
-  "link": {
-   "text": "See the code",
-   "url": "https://github.com/amyaaz22/terain-plan---house-generator"
-  },
-  "img": [
-   "terainplan-1"
-  ],
-  "hang": true,
-  "scene": null,
-  "order": 20
- },
- {
-  "slug": "atelier-tailleur",
-  "name": "Atelier Tailleur",
-  "kind": "Website",
-  "year": "2026",
-  "text": "Fittings, orders and a shop for a tailoring studio. University project, made with a teammate.",
-  "note": null,
-  "link": null,
-  "img": [
-   "atelier-tailleur-1"
-  ],
-  "hang": true,
-  "scene": null,
-  "order": 30
- },
- {
   "slug": "pitchside",
   "name": "Pitchside",
   "kind": "Web app",
   "year": "2026",
   "text": "Runs a tournament from the live draw to the final whistle.",
+  "detail": "The draw runs live, scorers work from their own links, and a big screen shows it all.",
   "note": "Sample teams.",
+  "size": "main",
   "link": {
    "text": "Open Pitchside",
    "url": "https://pitchside-amz-22.vercel.app"
@@ -64,25 +35,47 @@
   ],
   "hang": true,
   "scene": null,
-  "order": 40
+  "order": 20
  },
  {
-  "slug": "dodos-compass",
-  "name": "Dodo’s Compass",
-  "kind": "Website",
-  "year": "2025",
-  "text": "Mauritius, above the water and below it.",
+  "slug": "rabita-pitch",
+  "name": "Rabita Pitch Walkthrough",
+  "kind": "Map",
+  "year": "2026",
+  "text": "A courtyard rebuilt in 3D, to plan a football tournament inside it.",
+  "detail": null,
   "note": null,
+  "size": "small",
   "link": {
-   "text": "See the code",
-   "url": "https://github.com/amyaaz22/dodos-compass"
+   "text": "Walk the pitch",
+   "url": "https://rabita-pitch-walkthrough.vercel.app"
   },
   "img": [
-   "dodos-compass-1"
+   "rabita-pitch-1"
   ],
   "hang": true,
   "scene": null,
-  "order": 50
+  "order": 30
+ },
+ {
+  "slug": "terainplan",
+  "name": "TerainPlan",
+  "kind": "Web app",
+  "year": "2026",
+  "text": "A plot of land, a budget and a house style in. A house in 3D out.",
+  "detail": null,
+  "note": null,
+  "size": "small",
+  "link": {
+   "text": "See the code",
+   "url": "https://github.com/amyaaz22/terain-plan---house-generator"
+  },
+  "img": [
+   "terainplan-1"
+  ],
+  "hang": true,
+  "scene": null,
+  "order": 40
  },
  {
   "slug": "stall-layout-plotter",
@@ -90,7 +83,9 @@
   "kind": "Map",
   "year": "2026",
   "text": "Plans a food fair at true scale, on 60 cm tiles.",
+  "detail": null,
   "note": "Sample layout.",
+  "size": "small",
   "link": {
    "text": "See the code",
    "url": "https://github.com/amyaaz22/fair-stall-layout-plotter"
@@ -100,21 +95,40 @@
   ],
   "hang": true,
   "scene": null,
+  "order": 50
+ },
+ {
+  "slug": "atelier-tailleur",
+  "name": "Atelier Tailleur",
+  "kind": "Website",
+  "year": "2026",
+  "text": "Fittings, orders and a shop for a tailoring studio. University project, made with a teammate.",
+  "detail": null,
+  "note": null,
+  "size": "small",
+  "link": null,
+  "img": [
+   "atelier-tailleur-1"
+  ],
+  "hang": true,
+  "scene": null,
   "order": 60
  },
  {
-  "slug": "rabita-pitch",
-  "name": "Rabita Pitch Walkthrough",
-  "kind": "Map",
-  "year": "2026",
-  "text": "A courtyard rebuilt in 3D, to plan a football tournament inside it.",
+  "slug": "dodos-compass",
+  "name": "Dodo’s Compass",
+  "kind": "Website",
+  "year": "2025",
+  "text": "Mauritius, above the water and below it.",
+  "detail": null,
   "note": null,
+  "size": "small",
   "link": {
-   "text": "Walk the pitch",
-   "url": "https://rabita-pitch-walkthrough.vercel.app"
+   "text": "See the code",
+   "url": "https://github.com/amyaaz22/dodos-compass"
   },
   "img": [
-   "rabita-pitch-1"
+   "dodos-compass-1"
   ],
   "hang": true,
   "scene": null,

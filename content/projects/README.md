@@ -12,6 +12,8 @@ kind: Map
 year: 2027
 order: 80
 text: One short sentence about what it does.
+detail: One more sentence, for main projects.
+size: small
 note: Sample data.
 link: Open it | https://example.com
 ```
@@ -19,6 +21,7 @@ link: Open it | https://example.com
 Only `name`, `kind` and `text` are needed.
 
 - `order` decides where it comes in the run. Lower numbers come first. Leave it out and it goes last.
+- `size: small` puts it on the wall of small work, six at most. Leave the line out and it gets a stop of its own, so keep that for the real ones.
 - `hang: no` keeps it out of the run but still in the index. Run the best ones, list the rest.
 - `link` is the words, then `|`, then the address.
 - To take a project down, delete its folder.

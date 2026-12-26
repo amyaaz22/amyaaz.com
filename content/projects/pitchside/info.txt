@@ -1,7 +1,8 @@
 name: Pitchside
 kind: Web app
 year: 2026
-order: 40
+order: 20
 text: Runs a tournament from the live draw to the final whistle.
 note: Sample teams.
 link: Open Pitchside | https://pitchside-amz-22.vercel.app
+detail: The draw runs live, scorers work from their own links, and a big screen shows it all.

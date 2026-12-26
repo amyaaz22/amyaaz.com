@@ -1,4 +1,4 @@
-// Reads content/projects/<folder>/ and prepares everything the museum needs.
+// Reads content/projects/<folder>/ and prepares everything the run needs.
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -17,9 +17,9 @@ for (const dir of fs.readdirSync(SRC, { withFileTypes: true }).filter((d) => d.i
   if (p.link) { const i = p.link.lastIndexOf('|'), url = p.link.slice(i + 1).trim(); if (/^https?:\/\/\S+$/.test(url)) link = { text: (i > 0 && p.link.slice(0, i).trim()) || 'Open it', url }; else bad.push(`${file}: the link should look like "Open it | https://..."`); }
   const img = [];
   for (const [i, f] of pics.entries()) { try { await sharp(path.join(at, f)).rotate().resize(1600, 1000, { fit: 'cover', position: 'top' }).webp({ quality: 85 }).toFile(path.join(OUT, `${slug}-${i + 1}.webp`)); img.push(`${slug}-${i + 1}`); } catch (e) { bad.push(`${path.join(at, f)}: this picture could not be read`); } }
-  list.push({ slug, name: p.name, kind: p.kind, year: p.year || null, text: p.text, note: p.note || null, link, img, hang: hang && img.length > 0, scene: p.scene || null, order: Number(p.order) || 1e6 });
+  list.push({ slug, name: p.name, kind: p.kind, year: p.year || null, text: p.text, detail: p.detail || null, note: p.note || null, size: /^small$/i.test(p.size || '') ? 'small' : 'main', link, img, hang: hang && img.length > 0, scene: p.scene || null, order: Number(p.order) || 1e6 });
 }
 if (bad.length) { console.error('\nSome projects need fixing:\n' + bad.map((b) => '  - ' + b).join('\n') + '\n'); process.exit(1); }
 list.sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
 fs.writeFileSync('content/projects.json', JSON.stringify(list, null, 1));
-console.log(`projects: ${list.length} listed, ${list.filter((p) => p.hang).length} hung`);
+console.log(`projects: ${list.length} listed, ${list.filter((p) => p.hang && p.size === 'main').length} with their own stop, ${list.filter((p) => p.hang && p.size === 'small').length} small`);
