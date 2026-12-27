@@ -1,0 +1,8 @@
+name: Approvals
+kind: Business system
+who: Businesses
+year: 2025
+order: 30
+text: Paper forms that waited on desks become requests that find the right person by themselves.
+steps: Request made | Routed by the rules | Approved or sent back | Everyone can see where it is
+link: Read how it works | https://amyaaz.com/articles/building-a-multi-step-approval-workflow-in-zoho-creator/

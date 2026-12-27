@@ -1,20 +1,138 @@
 [
  {
+  "slug": "mra-e-invoicing",
+  "name": "MRA e-invoicing",
+  "kind": "Business system",
+  "year": "2025",
+  "text": "Invoices reach the tax authority as part of normal work, so nobody types them twice.",
+  "who": "Businesses",
+  "steps": [
+   "Invoice saved",
+   "Sent to the MRA",
+   "Signed and returned",
+   "Code printed on the invoice"
+  ],
+  "detail": "Zoho does not do this for Mauritius out of the box. At MetaBox we add it to Books, Inventory and Billing, then fit it to each company.",
+  "note": null,
+  "link": {
+   "text": "Read how it works",
+   "url": "https://amyaaz.com/articles/mra-e-invoicing-compliance-with-zoho-a-technical-overview/"
+  },
+  "img": [],
+  "hang": true,
+  "scene": null,
+  "order": 10
+ },
+ {
+  "slug": "vat-annex",
+  "name": "VAT annex",
+  "kind": "Business system",
+  "year": "2024",
+  "text": "The VAT annex fills itself in while people invoice, instead of being rebuilt by hand at the end of the period.",
+  "who": "Businesses",
+  "steps": [
+   "Invoice or credit note saved",
+   "Checked and sorted",
+   "Annex updated",
+   "One file for the period"
+  ],
+  "detail": "It keeps out the rows the portal would reject, and exports the exact file the MRA expects.",
+  "note": null,
+  "link": {
+   "text": "Read how it works",
+   "url": "https://amyaaz.com/articles/building-a-custom-zoho-books-extension-for-mns-tax-return-filing/"
+  },
+  "img": [],
+  "hang": true,
+  "scene": null,
+  "order": 20
+ },
+ {
+  "slug": "approvals",
+  "name": "Approvals",
+  "kind": "Business system",
+  "year": "2025",
+  "text": "Paper forms that waited on desks become requests that find the right person by themselves.",
+  "who": "Businesses",
+  "steps": [
+   "Request made",
+   "Routed by the rules",
+   "Approved or sent back",
+   "Everyone can see where it is"
+  ],
+  "detail": null,
+  "note": null,
+  "link": {
+   "text": "Read how it works",
+   "url": "https://amyaaz.com/articles/building-a-multi-step-approval-workflow-in-zoho-creator/"
+  },
+  "img": [],
+  "hang": true,
+  "scene": null,
+  "order": 30
+ },
+ {
+  "slug": "till-receipts",
+  "name": "Till receipts",
+  "kind": "Business system",
+  "year": "2026",
+  "text": "Puts the tax code on the receipt a shop hands over, which the standard till app cannot print.",
+  "who": "Businesses",
+  "steps": [
+   "Sale at the till",
+   "Totals checked",
+   "Tax code added",
+   "Receipt prints beside the till"
+  ],
+  "detail": null,
+  "note": "In testing.",
+  "link": null,
+  "img": [],
+  "hang": true,
+  "scene": null,
+  "order": 40
+ },
+ {
+  "slug": "faster-reads",
+  "name": "Faster reads",
+  "kind": "Business system",
+  "year": "2024",
+  "text": "Keeps answers close at hand so large sets of records open quickly instead of hitting limits.",
+  "who": "Businesses",
+  "steps": [
+   "Someone asks",
+   "The cache answers if it can",
+   "The database answers if not",
+   "The answer is kept for next time"
+  ],
+  "detail": null,
+  "note": null,
+  "link": {
+   "text": "Read how it works",
+   "url": "https://amyaaz.com/articles/using-zoho-catalyst-cache-to-speed-up-deluge-api-calls/"
+  },
+  "img": [],
+  "hang": true,
+  "scene": null,
+  "order": 50
+ },
+ {
   "slug": "opfc-connect",
   "name": "OPFC Connect",
   "kind": "Web app",
   "year": "2026",
   "text": "Players, training, attendance and fees for a football academy in Pailles.",
+  "who": "Football",
+  "steps": [],
   "detail": "Coaches, players and parents each get their own view, and attendance is taken by scanning a QR code.",
   "note": "Sample data.",
-  "size": "main",
   "link": null,
   "img": [
    "opfc-connect-1"
   ],
   "hang": true,
   "scene": null,
-  "order": 10
+  "order": 60
  },
  {
   "slug": "pitchside",
@@ -22,9 +140,10 @@
   "kind": "Web app",
   "year": "2026",
   "text": "Runs a tournament from the live draw to the final whistle.",
+  "who": "Football",
+  "steps": [],
   "detail": "The draw runs live, scorers work from their own links, and a big screen shows it all.",
   "note": "Sample teams.",
-  "size": "main",
   "link": {
    "text": "Open Pitchside",
    "url": "https://pitchside-amz-22.vercel.app"
@@ -35,7 +154,7 @@
   ],
   "hang": true,
   "scene": null,
-  "order": 20
+  "order": 70
  },
  {
   "slug": "rabita-pitch",
@@ -43,9 +162,10 @@
   "kind": "Map",
   "year": "2026",
   "text": "A courtyard rebuilt in 3D, to plan a football tournament inside it.",
+  "who": "Football",
+  "steps": [],
   "detail": null,
   "note": null,
-  "size": "small",
   "link": {
    "text": "Walk the pitch",
    "url": "https://rabita-pitch-walkthrough.vercel.app"
@@ -55,47 +175,7 @@
   ],
   "hang": true,
   "scene": null,
-  "order": 30
- },
- {
-  "slug": "terainplan",
-  "name": "TerainPlan",
-  "kind": "Web app",
-  "year": "2026",
-  "text": "A plot of land, a budget and a house style in. A house in 3D out.",
-  "detail": null,
-  "note": null,
-  "size": "small",
-  "link": {
-   "text": "See the code",
-   "url": "https://github.com/amyaaz22/terain-plan---house-generator"
-  },
-  "img": [
-   "terainplan-1"
-  ],
-  "hang": true,
-  "scene": null,
-  "order": 40
- },
- {
-  "slug": "stall-layout-plotter",
-  "name": "Stall Layout Plotter",
-  "kind": "Map",
-  "year": "2026",
-  "text": "Plans a food fair at true scale, on 60 cm tiles.",
-  "detail": null,
-  "note": "Sample layout.",
-  "size": "small",
-  "link": {
-   "text": "See the code",
-   "url": "https://github.com/amyaaz22/fair-stall-layout-plotter"
-  },
-  "img": [
-   "stall-layout-plotter-1"
-  ],
-  "hang": true,
-  "scene": null,
-  "order": 50
+  "order": 80
  },
  {
   "slug": "atelier-tailleur",
@@ -103,16 +183,17 @@
   "kind": "Website",
   "year": "2026",
   "text": "Fittings, orders and a shop for a tailoring studio. University project, made with a teammate.",
+  "who": "Mauritius",
+  "steps": [],
   "detail": null,
   "note": null,
-  "size": "small",
   "link": null,
   "img": [
    "atelier-tailleur-1"
   ],
   "hang": true,
   "scene": null,
-  "order": 60
+  "order": 90
  },
  {
   "slug": "dodos-compass",
@@ -120,9 +201,10 @@
   "kind": "Website",
   "year": "2025",
   "text": "Mauritius, above the water and below it.",
+  "who": "Mauritius",
+  "steps": [],
   "detail": null,
   "note": null,
-  "size": "small",
   "link": {
    "text": "See the code",
    "url": "https://github.com/amyaaz22/dodos-compass"
@@ -132,6 +214,48 @@
   ],
   "hang": true,
   "scene": null,
-  "order": 70
+  "order": 100
+ },
+ {
+  "slug": "stall-layout-plotter",
+  "name": "Stall Layout Plotter",
+  "kind": "Map",
+  "year": "2026",
+  "text": "Plans a food fair at true scale, on 60 cm tiles.",
+  "who": "Mauritius",
+  "steps": [],
+  "detail": null,
+  "note": "Sample layout.",
+  "link": {
+   "text": "See the code",
+   "url": "https://github.com/amyaaz22/fair-stall-layout-plotter"
+  },
+  "img": [
+   "stall-layout-plotter-1"
+  ],
+  "hang": true,
+  "scene": null,
+  "order": 110
+ },
+ {
+  "slug": "terainplan",
+  "name": "TerainPlan",
+  "kind": "Web app",
+  "year": "2026",
+  "text": "A plot of land, a budget and a house style in. A house in 3D out.",
+  "who": "Mauritius",
+  "steps": [],
+  "detail": null,
+  "note": null,
+  "link": {
+   "text": "See the code",
+   "url": "https://github.com/amyaaz22/terain-plan---house-generator"
+  },
+  "img": [
+   "terainplan-1"
+  ],
+  "hang": true,
+  "scene": null,
+  "order": 120
  }
 ]

@@ -1,0 +1,9 @@
+name: VAT annex
+kind: Business system
+who: Businesses
+year: 2024
+order: 20
+text: The VAT annex fills itself in while people invoice, instead of being rebuilt by hand at the end of the period.
+detail: It keeps out the rows the portal would reject, and exports the exact file the MRA expects.
+steps: Invoice or credit note saved | Checked and sorted | Annex updated | One file for the period
+link: Read how it works | https://amyaaz.com/articles/building-a-custom-zoho-books-extension-for-mns-tax-return-filing/

@@ -40,11 +40,11 @@ export const viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#0f2b32',
+  themeColor: '#0a0808',
 };
 
 // Runs before first paint so the saved theme applies without a flash (same as the HTML build).
-const homeScript = `try{if(location.pathname==='/'){var d=document.documentElement;d.classList.add('pin-home');var s=null;try{s=localStorage.getItem('theme')}catch(e){}if(s!=='light'&&s!=='dark')d.setAttribute('data-theme','dark')}}catch(e){}`;
+const homeScript = `try{if(location.pathname==='/'){var d=document.documentElement;d.classList.add('pin-home');history.scrollRestoration='auto';var s=null;try{s=localStorage.getItem('theme')}catch(e){}if(s!=='light'&&s!=='dark')d.setAttribute('data-theme','dark')}}catch(e){}`;
 const themeScript = `(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.setAttribute('data-theme',t)})();`;
 
 export default function RootLayout({ children }) {
@@ -55,7 +55,7 @@ export default function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: homeScript }} />
         <link rel="stylesheet" href="/assets/css/site.css" />
         <link rel="stylesheet" href="/assets/css/codex.css" />
-        <link rel="stylesheet" href="/assets/css/push.css" />
+        <link rel="stylesheet" href="/assets/css/orbit.css" />
       </head>
       <body>
         <a className="skip-link" href="#main">

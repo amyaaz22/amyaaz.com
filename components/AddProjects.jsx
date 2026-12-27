@@ -4,10 +4,10 @@ import { useCallback, useEffect, useState } from 'react';
 /* Adds, edits, orders and removes project folders in the site's own repository, straight from the browser.
    Nothing here works without a GitHub key that is allowed to write to it; the key stays on this device. */
 const REPO = 'amyaaz22/amyaaz.com', DIR = 'content/projects', KEY = 'projects-key';
-const EMPTY = { name: '', kind: 'Web app', year: String(new Date().getFullYear()), text: '', detail: '', show: 'small', note: '', linkText: '', linkUrl: '' };
-const parse = (s) => { const o = {}; s.replace(/^\uFEFF/, '').split(/\r?\n/).forEach((l) => { const m = l.match(/^\s*([a-z]+)\s*:\s*(.*?)\s*$/i); if (m) o[m[1].toLowerCase()] = m[2]; }); const i = (o.link || '').lastIndexOf('|'); return { name: o.name || '', kind: o.kind || '', year: o.year || '', text: o.text || '', detail: o.detail || '', show: /^(no|false)$/i.test(o.hang || '') ? 'index' : /^small$/i.test(o.size || '') ? 'small' : 'main', note: o.note || '', linkText: i > 0 ? o.link.slice(0, i).trim() : '', linkUrl: (o.link || '').slice(i + 1).trim(), order: Number(o.order) || 9999 }; };
+const EMPTY = { name: '', kind: 'Web app', year: String(new Date().getFullYear()), text: '', detail: '', who: 'Businesses', steps: '', hang: true, note: '', linkText: '', linkUrl: '' };
+const parse = (s) => { const o = {}; s.replace(/^\uFEFF/, '').split(/\r?\n/).forEach((l) => { const m = l.match(/^\s*([a-z]+)\s*:\s*(.*?)\s*$/i); if (m) o[m[1].toLowerCase()] = m[2]; }); const i = (o.link || '').lastIndexOf('|'); return { name: o.name || '', kind: o.kind || '', year: o.year || '', text: o.text || '', detail: o.detail || '', who: o.who || '', steps: (o.steps || '').split('|').map((x) => x.trim()).filter(Boolean).join('\n'), hang: !/^(no|false)$/i.test(o.hang || ''), note: o.note || '', linkText: i > 0 ? o.link.slice(0, i).trim() : '', linkUrl: (o.link || '').slice(i + 1).trim(), order: Number(o.order) || 9999 }; };
 const one = (s) => String(s || '').replace(/\s+/g, ' ').trim();
-const write = (p) => [['name', p.name], ['kind', p.kind], ['year', p.year], ['order', p.order], ['text', p.text], ['detail', p.detail], ['size', p.show === 'small' ? 'small' : ''], ['note', p.note], ['link', p.linkUrl ? `${one(p.linkText) || 'Open it'} | ${one(p.linkUrl)}` : ''], ['hang', p.show === 'index' ? 'no' : '']].filter(([, v]) => one(v)).map(([k, v]) => `${k}: ${one(v)}`).join('\n') + '\n';
+const write = (p) => [['name', p.name], ['kind', p.kind], ['year', p.year], ['order', p.order], ['text', p.text], ['detail', p.detail], ['who', p.who], ['steps', String(p.steps || '').split('\n').map(one).filter(Boolean).join(' | ')], ['note', p.note], ['link', p.linkUrl ? `${one(p.linkText) || 'Open it'} | ${one(p.linkUrl)}` : ''], ['hang', p.hang ? '' : 'no']].filter(([, v]) => one(v)).map(([k, v]) => `${k}: ${one(v)}`).join('\n') + '\n';
 const slugify = (s) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const text64 = (b) => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g, '')), (c) => c.charCodeAt(0)));
 
@@ -46,7 +46,7 @@ export default function AddProjects({ branch }) {
     e.preventDefault(); const p = form, isNew = !p.dir, dir = p.dir || slugify(p.name);
     if (!dir) return setErr('Give the project a name.'); if (isNew && list.some((x) => x.dir === dir)) return setErr('There is already a project with that name.');
     if (p.linkUrl && !/^https?:\/\/\S+$/.test(p.linkUrl.trim())) return setErr('The address should start with https://');
-    if (p.show !== 'index' && !pic && !(p.files || []).some((f) => /\.(png|jpe?g|webp)$/i.test(f.n))) return setErr('Add a screenshot, or choose "Index only".');
+    if (p.hang && !one(p.steps) && !pic && !(p.files || []).some((f) => /\.(png|jpe?g|webp)$/i.test(f.n))) return setErr('Add a screenshot, or write the steps it follows.');
     const order = isNew ? Math.max(0, ...list.filter((x) => x.order < 9999).map((x) => x.order)) + 10 : p.order, c = [{ path: `${DIR}/${dir}/info.txt`, text: write({ ...p, order }) }];
     if (pic) { (p.files || []).filter((f) => /\.(png|jpe?g|webp)$/i.test(f.n) && f.n !== '1.jpg').forEach((f) => c.push({ path: f.path, del: true })); c.push({ path: `${DIR}/${dir}/1.jpg`, base64: pic.data }); }
     await act('Saving', `${isNew ? 'Add' : 'Update'} project: ${one(p.name)}`, c, `${one(p.name)} is saved. The site rebuilds itself in a minute or two.`);
@@ -74,15 +74,18 @@ export default function AddProjects({ branch }) {
           <datalist id="ad-k">{[...new Set(list.map((p) => p.kind))].map((k) => <option key={k} value={k} />)}</datalist>
           <div className="ad-r"><label>Link, if it is public<input type="url" value={form.linkUrl} onChange={put('linkUrl')} placeholder="https://" /></label><label>Words for the link<input value={form.linkText} onChange={put('linkText')} placeholder="Open it" maxLength={40} /></label></div>
           <label>Small note<input value={form.note} onChange={put('note')} placeholder="Sample data." maxLength={60} /></label>
-          <label>Where it goes<select value={form.show} onChange={put('show')}><option value="main">Main work, with a stop of its own</option><option value="small">Small work, on the shared wall</option><option value="index">Index only</option></select></label>
-          {form.show === 'main' ? <label>One more sentence about it<textarea value={form.detail} onChange={put('detail')} maxLength={160} rows={2} /></label> : null}
+          <label>One more sentence, if it needs it<textarea value={form.detail} onChange={put('detail')} maxLength={200} rows={2} /></label>
+          <label>Who it is for<input list="ad-w" value={form.who} onChange={put('who')} required maxLength={24} /></label><datalist id="ad-w">{[...new Set(list.map((p) => p.who).filter(Boolean))].map((k) => <option key={k} value={k} />)}</datalist>
+          <small>Projects for the same people are joined into one constellation. A new name starts a new one.</small>
+          <label>Steps, one per line, if there is no screenshot<textarea value={form.steps} onChange={put('steps')} rows={4} placeholder={'Invoice saved\nSent to the MRA'} /></label>
+          <label className="ad-c"><input type="checkbox" checked={form.hang} onChange={put('hang')} /> Show it on the site</label>
           <div className="ad-b"><button disabled={!!busy}>{form.dir ? 'Save changes' : 'Add project'}</button><button type="button" className="q" onClick={() => { setForm(null); setPic(null); setErr(''); }}>Cancel</button></div>
         </form>
       ) : (
         <>
           <button onClick={() => { setForm(EMPTY); setDone(''); setErr(''); }}>Add a project</button>
           <ol>{(list || []).map((p, i) => (
-            <li key={p.dir}><div><b>{p.name}</b><span>{p.kind}{{ main: ', main work', small: ', small', index: ', index only' }[p.show]}</span></div>
+            <li key={p.dir}><div><b>{p.name}</b><span>{p.kind}{p.who ? `, for ${p.who}` : ''}{p.hang ? '' : ', hidden'}</span></div>
               {gone === p.dir ? <div className="ad-b"><button className="q" disabled={!!busy} onClick={() => remove(p)}>Yes, remove it</button><button className="q" onClick={() => setGone(null)}>Keep it</button></div>
                 : <div className="ad-b"><button className="q" disabled={!!busy || !i} onClick={() => move(i, -1)} aria-label={`Move ${p.name} up`}>Up</button><button className="q" disabled={!!busy || i === list.length - 1} onClick={() => move(i, 1)} aria-label={`Move ${p.name} down`}>Down</button><button className="q" onClick={() => { setForm(p); setDone(''); }} aria-label={`Edit ${p.name}`}>Edit</button><button className="q" onClick={() => setGone(p.dir)} aria-label={`Remove ${p.name}`}>Remove</button></div>}
             </li>))}</ol>

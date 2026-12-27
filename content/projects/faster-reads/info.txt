@@ -1,0 +1,8 @@
+name: Faster reads
+kind: Business system
+who: Businesses
+year: 2024
+order: 50
+text: Keeps answers close at hand so large sets of records open quickly instead of hitting limits.
+steps: Someone asks | The cache answers if it can | The database answers if not | The answer is kept for next time
+link: Read how it works | https://amyaaz.com/articles/using-zoho-catalyst-cache-to-speed-up-deluge-api-calls/

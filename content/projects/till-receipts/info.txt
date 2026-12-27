@@ -1,0 +1,8 @@
+name: Till receipts
+kind: Business system
+who: Businesses
+year: 2026
+order: 40
+text: Puts the tax code on the receipt a shop hands over, which the standard till app cannot print.
+note: In testing.
+steps: Sale at the till | Totals checked | Tax code added | Receipt prints beside the till

@@ -1,0 +1,9 @@
+name: MRA e-invoicing
+kind: Business system
+who: Businesses
+year: 2025
+order: 10
+text: Invoices reach the tax authority as part of normal work, so nobody types them twice.
+detail: Zoho does not do this for Mauritius out of the box. At MetaBox we add it to Books, Inventory and Billing, then fit it to each company.
+steps: Invoice saved | Sent to the MRA | Signed and returned | Code printed on the invoice
+link: Read how it works | https://amyaaz.com/articles/mra-e-invoicing-compliance-with-zoho-a-technical-overview/
